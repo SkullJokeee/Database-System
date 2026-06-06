@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员控制台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading p-3">宿舍管理后台</div>
+            <div class="list-group list-group-flush nav-pills p-2" role="tablist">
+                <button class="nav-link active text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#dashboard">全局看板</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#accommodation">住宿管理</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#fees">费用管理</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#maintenance">维修处理</button>
+                <button class="nav-link text-start text-white w-100" data-bs-toggle="pill" data-bs-target="#archive">档案查询与归档</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#settings">修改密码</button>
+            </div>
+        </div>
+        <div id="page-content-wrapper" class="w-100 bg-light">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom p-3">
+                <span class="navbar-brand mb-0 h1">管理端</span>
+                <div class="ms-auto">
+                    <button class="btn btn-outline-danger btn-sm" id="logoutBtn">退出登录</button>
+                </div>
+            </nav>
+            <div class="container-fluid p-4 tab-content">
+                <div class="tab-pane fade show active" id="dashboard">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <div class="card text-center shadow-sm text-bg-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title">空床位数</h5>
+                                    <h2 id="kpiBeds"></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center shadow-sm text-bg-warning">
+                                <div class="card-body">
+                                    <h5 class="card-title">待处理报修</h5>
+                                    <h2 id="kpiMaintenance"></h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-center shadow-sm text-bg-danger">
+                                <div class="card-body">
+                                    <h5 class="card-title">欠费总人数</h5>
+                                    <h2 id="kpiFees"></h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">楼栋房间概览</div>
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead><tr><th>楼栋</th><th>房间号</th><th>当前人数</th><th>容量</th></tr></thead>
+                                <tbody id="overviewTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="accommodation">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card shadow-sm mb-3">
+                                <div class="card-header bg-white">住宿登记</div>
+                                <div class="card-body">
+                                    <form id="checkInForm">
+                                        <input type="number" id="ciStudentId" class="form-control mb-2" placeholder="学生学号" required>
+                                        <input type="number" id="ciRoomId" class="form-control mb-2" placeholder="房间ID" required>
+                                        <button type="submit" class="btn btn-primary w-100">登记入住</button>
+                                    </form>
+                                </div>
+                                <div class="card shadow-sm mb-3">
+                                    <div class="card-header bg-white text-warning fw-bold">调换宿舍</div>
+                                    <div class="card-body">
+                                        <form id="swapRoomForm">
+                                            <input type="number" id="swapStudentId" class="form-control mb-2" placeholder="学生学号" required>
+                                            <input type="number" id="swapNewRoomId" class="form-control mb-2" placeholder="目标房间ID" required>
+                                            <button type="submit" class="btn btn-warning w-100">提交调换</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#addStudentModal">添加学生账号</button>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                    <span>在住人员列表</span>
+                                    <input type="text" id="accSearch" class="form-control form-control-sm w-50" placeholder="检索学生/房间">
+                                </div>
+                                <table class="table mb-0">
+                                    <thead><tr><th>学号</th><th>姓名</th><th>楼栋</th><th>房间ID</th><th>房间号</th><th>操作</th></tr></thead>
+                                    <tbody id="accTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="fees">
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#feeAccommodation">住宿费管理</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#feeUtility">水电费录入</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="feeAccommodation">
+                            <div class="card shadow-sm mb-3 border-primary">
+                                <div class="card-header bg-primary bg-opacity-10 fw-bold text-primary">批量调价 <small class="text-muted fw-normal"></small></div>
+                                <div class="card-body">
+                                    <form id="adjustFeeForm" class="row g-2 align-items-end">
+                                        <div class="col-md-2">
+                                            <input type="number" id="adjustBuildingId" class="form-control" placeholder="楼栋ID" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <select class="form-select" id="adjustAcademicYear" required>
+                                                <option value="">-- 选择学年 --</option>
+                                                <option value="2022-2023">2022-2023</option>
+                                                <option value="2023-2024">2023-2024</option>
+                                                <option value="2024-2025">2024-2025</option>
+                                                <option value="2025-2026">2025-2026</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="input-group">
+                                                <input type="number" id="adjustRate" class="form-control" placeholder="调价比例 (%)"required>
+                                                <span class="input-group-text">%</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <button type="submit" class="btn btn-primary w-100">执行调价</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                    <span>费用编辑区</span>
+                                    <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#importFeeModal">批量生成账单</button>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered mb-0 datagrid">
+                                        <thead class="table-light"><tr><th>ID</th><th>学号</th><th>楼栋ID</th><th>学年</th><th>应缴</th><th>已缴</th><th>状态</th><th>操作</th></tr></thead>
+                                        <tbody id="feeGridBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="feeUtility">
+                            <div class="card shadow-sm">
+                                <div class="card-header bg-white">水电费录入</div>
+                                <div class="card-body">
+                                    <form id="utilityImportForm" class="row g-2">
+                                        <div class="col-md-3">
+                                            <input type="number" id="utilRoomId" class="form-control" placeholder="房间ID" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="month" id="utilMonth" class="form-control" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <input type="number" id="utilAmount" class="form-control" placeholder="金额(元)" step="0.01" required>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <button type="submit" class="btn btn-primary w-100">录入水电费</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="maintenance">
+                    <div class="card shadow-sm">
+                        <table class="table table-hover mb-0">
+                            <thead><tr><th>位置</th><th>报修类型</th><th>状态</th><th>操作</th></tr></thead>
+                            <tbody id="adminMaintenanceBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="archive">
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-header bg-white fw-bold text-danger">一键毕业归档</div>
+                        <div class="card-body">
+                            <div class="row g-2 align-items-end">
+                                <div class="col-md-3">
+                                    <label class="form-label">选择年级</label>
+                                    <select class="form-select" id="graduateYear">
+                                        <option value="">-- 请选择 --</option>
+                                        <option value="2022">2022届</option>
+                                        <option value="2023">2023届</option>
+                                        <option value="2024">2024届</option>
+                                        <option value="2025">2025届</option>
+                                        <option value="2026">2026届</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-outline-secondary w-100" id="previewArchiveBtn">预览名单</button>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-danger w-100" id="graduateArchiveBtn">一键毕业归档</button>
+                                </div>
+                            </div>
+                            <div id="archivePreviewList" class="mt-3 small text-muted"></div>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <form id="archiveSearchForm" class="d-flex gap-2">
+                                <input type="text" id="arcSearchId" class="form-control" placeholder="学生学号">
+                                <select class="form-select" id="arcSearchType">
+                                    <option value="student">学生档案</option>
+                                    <option value="fee">财务档案</option>
+                                </select>
+                                <button type="submit" class="btn btn-secondary">查询</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <table class="table mb-0">
+                            <thead id="archiveTableHead"></thead>
+                            <tbody id="archiveTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="settings">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">修改密码</div>
+                        <div class="card-body">
+                            <form id="changePasswordForm" style="max-width: 400px;">
+                                <div class="mb-3">
+                                    <label class="form-label">旧密码</label>
+                                    <input type="password" class="form-control" id="oldPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">新密码</label>
+                                    <input type="password" class="form-control" id="newPassword" required minlength="3">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">确认新密码</label>
+                                    <input type="password" class="form-control" id="confirmNewPassword" required minlength="3">
+                                </div>
+                                <button type="submit" class="btn btn-primary">修改密码</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 添加学生账号模态框 -->
+        <div class="modal fade" id="addStudentModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">添加学生账号</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="addStudentForm">
+                            <div class="mb-3">
+                                <label class="form-label">学号</label>
+                                <input type="number" class="form-control" id="addStudentId" placeholder="如: 2024001" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">用户名</label>
+                                <input type="text" class="form-control" id="addUsername" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">密码</label>
+                                <input type="password" class="form-control" id="addPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">姓名</label>
+                                <input type="text" class="form-control" id="addName" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" id="confirmAddStudentBtn">确认添加</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="importFeeModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">批量生成本期住宿费</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="importFeeForm">
+                            <div class="mb-3">
+                                <label class="form-label">学年</label>
+                                <select class="form-select" id="importYear" required>
+                                    <option value="2023-2024">2023-2024</option>
+                                    <option value="2024-2025">2024-2025</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">学期</label>
+                                <select class="form-select" id="importSemester" required>
+                                    <option value="第一学期">第一学期</option>
+                                    <option value="第二学期">第二学期</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">应缴金额 (￥)</label>
+                                <input type="number" class="form-control" id="importAmount" value="1200" min="0" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="button" class="btn btn-primary" id="confirmImportBtn">确认生成</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

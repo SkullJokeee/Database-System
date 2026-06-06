@@ -1,0 +1,115 @@
+body {
+    background-color: #f8f9fa;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+#wrapper {
+    min-height: 100vh;
+}
+
+#sidebar-wrapper {
+    width: 250px;
+    flex-shrink: 0;  /*以免被压缩*/
+    transition: all 0.3s ease;  /*动画*/
+    background-color: #d8f8d8;
+    z-index: 10;
+}
+
+#sidebar-wrapper .text-white {
+    color: #185727 !important;
+    font-weight: 500;
+}
+
+.sidebar-heading {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #185727;
+}
+
+.nav-pills .nav-link {
+    border-radius: 8px;
+    margin: 4px 12px;
+    padding: 10px 15px;
+    transition: all 0.2s ease;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {  /*激活状态和展开状态*/
+    background-color: rgba(21, 87, 36, 0.12);
+    color: #185727 !important;
+    font-weight: bold;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    background-color: rgba(21, 87, 36, 0.05);
+}
+
+.card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid #f1f3f5;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+}
+
+.datagrid input {
+    width: 100%;
+    border: none;
+    padding: 10px;
+    background: transparent;
+    outline: none;
+    transition: background 0.2s;
+}
+
+.datagrid input:focus {
+    background: #f8f9fa;
+    box-shadow: inset 2px 0 0 #81c2ed;
+}
+
+.btn-primary {
+    background-color: #81c2ed !important;
+    border: none !important;
+    color: #fff !important;
+    font-weight: 500;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(129, 194, 237, 0.3);
+    transition: all 0.2s;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #66b4e8 !important;
+    box-shadow: 0 4px 8px rgba(129, 194, 237, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-warning {
+    background-color: #f9e79f !important;
+    border: none !important;
+    color: #7d6608 !important;
+    font-weight: 500;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(249, 231, 159, 0.4);
+}
+
+.btn-warning:hover, .btn-warning:focus {
+    background-color: #f7dc6f !important;
+}
+
+/* .text-bg-primary { background-color: #81c2ed !important; color: #fff; } */
+/* .text-bg-warning { background-color: #f9e79f !important; color: #7d6608 !important; } */
+.text-bg-primary { 
+    background-color: #d6eaf8 !important;
+    color: #21618c !important;
+    border: none;
+}
+.text-bg-warning { 
+    background-color: #fcf3cf !important;
+    color: #9a7d0a !important;
+    border: none;
+}
+.text-bg-danger { 
+    background-color: #fadbd8 !important;
+    color: #943126 !important;
+    border: none;
+}
+
+.bg-warning { background-color: #f9e79f !important; }
+.text-warning { color: #b7950b !important; }

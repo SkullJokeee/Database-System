@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生中心</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div id="sidebar-wrapper">
+            <div class="sidebar-heading p-3">宿舍管理系统</div>
+            <div class="list-group list-group-flush nav-pills p-2" id="studentNav" role="tablist">
+                <button class="nav-link active text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#dashboard" type="button">主页</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#roommates" type="button">宿舍成员</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#finances" type="button">我的财务</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#maintenance" type="button">后勤报修</button>
+                <button class="nav-link text-start text-white mb-1" data-bs-toggle="pill" data-bs-target="#settings" type="button">修改密码</button>
+            </div>
+        </div>
+        <div id="page-content-wrapper" class="w-100 bg-light">
+            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom p-3">
+                <span class="navbar-brand mb-0 h1" id="topNavTitle">学生端</span>
+                <div class="ms-auto">
+                    <button class="btn btn-outline-danger btn-sm" id="logoutBtn">退出登录</button>
+                </div>
+            </nav>
+            <div class="container-fluid p-4 tab-content" id="studentContent">
+                <div class="tab-pane fade show active" id="dashboard">
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body" id="userInfoPanel"></div>
+                    </div>
+                    <div class="card text-white bg-danger mb-3 shadow-sm d-none" id="feeWarningCard">
+                        <div class="card-body">
+                            <h5 class="card-title">待缴费提醒</h5>
+                            <p class="card-text" id="feeWarningText"></p>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">最新报修状态</h5>
+                            <p class="card-text" id="latestMaintenance"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="roommates">
+                    <div class="row g-3" id="roommateGrid"></div>
+                </div>
+                <div class="tab-pane fade" id="finances">
+                    <ul class="nav nav-tabs mb-3">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#accFee">住宿费</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#utilFee">水电费</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="accFee">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h2>欠费总额: <span class="text-danger" id="accTotalDue"></span></h2>
+                                <button class="btn btn-primary btn-lg" id="payAccBtn">立即缴费</button>
+                            </div>
+                            <table class="table table-striped table-hover bg-white shadow-sm">
+                                <thead><tr><th>学年</th><th>学期</th><th>应缴</th><th>已缴</th><th>状态</th></tr></thead>
+                                <tbody id="accFeeTableBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane fade" id="utilFee">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h2>欠费总额: <span class="text-danger" id="utilTotalDue"></span></h2>
+                                <button class="btn btn-primary btn-lg" id="payUtilBtn">立即缴费</button>
+                            </div>
+                            <table class="table table-striped table-hover bg-white shadow-sm">
+                                <thead><tr><th>月份</th><th>应缴</th><th>状态</th><th>支付日期</th></tr></thead>
+                                <tbody id="utilFeeTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="maintenance">
+                    <div class="card mb-4 shadow-sm">
+                        <div class="card-header bg-white">提报新问题</div>
+                        <div class="card-body">
+                            <form id="maintenanceForm">
+                                <div class="mb-3">
+                                    <select class="form-select" id="issueType" required>
+                                        <option value="">请选择问题类型</option>
+                                        <option value="水电维修">水电维修</option>
+                                        <option value="家具损坏">家具损坏</option>
+                                        <option value="门窗问题">门窗问题</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <textarea class="form-control" id="issueDesc" rows="3" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">提交报修</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">历史报修</div>
+                        <table class="table table-borderless mb-0">
+                            <thead><tr><th>单号</th><th>保修内容</th><th>状态</th></tr></thead>
+                            <tbody id="maintenanceTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="settings">
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-white">修改密码</div>
+                        <div class="card-body">
+                            <form id="changePasswordForm" style="max-width: 400px;">
+                                <div class="mb-3">
+                                    <label class="form-label">旧密码</label>
+                                    <input type="password" class="form-control" id="oldPassword" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">新密码</label>
+                                    <input type="password" class="form-control" id="newPassword" required minlength="3">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">确认新密码</label>
+                                    <input type="password" class="form-control" id="confirmNewPassword" required minlength="3">
+                                </div>
+                                <button type="submit" class="btn btn-primary">修改密码</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>
